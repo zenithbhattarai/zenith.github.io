@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenith Bhattarai — Builder, Thinker, Learner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #121418;
+      --border: #1e2028;
+      --accent: #c8f542;
+      --accent2: #42c8f5;
+      --accent3: #f5a142;
+      --text: #e8e9ed;
+      --muted: #7a7d8a;
+      --card: #16181e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ─── CURSOR ─── */
+    .cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transition: transform 0.1s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 32px; height: 32px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.18s ease;
+      opacity: 0.5;
+      mix-blend-mode: difference;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      backdrop-filter: blur(12px);
+      background: rgba(11,12,15,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 3rem;
+      padding-top: 6rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,245,66,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,245,66,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 20%; right: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,245,66,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-left { position: relative; z-index: 2; }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-name .line-1 { color: var(--text); }
+    .hero-name .line-2 {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 1.75rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0c0f;
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: #d4ff4a; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── HERO RIGHT — LIVE STATS ─── */
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: fadeUp 0.6s ease both;
+    }
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+    .stat-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 0;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .ticker-inner {
+      display: flex;
+      gap: 3rem;
+      white-space: nowrap;
+      animation: scroll-left 30s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .ticker-item span { color: var(--accent); }
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 6rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── STUDY TRACKER ─── */
+    #study {
+      background: var(--surface);
+      max-width: 100%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    #study > div { max-width: 1200px; margin: 0 auto; padding: 6rem 3rem; }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .study-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+    }
+    .study-panel h3 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Pomodoro Timer */
+    .pomodoro-display {
+      text-align: center;
+      padding: 1rem 0;
+    }
+    .pomo-time {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .pomo-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      margin-bottom: 1.5rem;
+    }
+    .pomo-controls { display: flex; justify-content: center; gap: 0.75rem; }
+    .pomo-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      padding: 0.6rem 1.25rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .pomo-btn.active, .pomo-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .pomo-btn.start-btn { background: var(--accent); border-color: var(--accent); color: #0b0c0f; font-weight: 500; }
+    .pomo-btn.start-btn:hover { background: #d4ff4a; }
+    .pomo-progress {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 1.25rem;
+      overflow: hidden;
+    }
+    .pomo-progress-bar {
+      height: 100%;
+      background: var(--accent);
+      transition: width 1s linear;
+      border-radius: 2px;
+    }
+    .pomo-sessions {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    /* Task List */
+    .task-input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .task-input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.9rem;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.85rem;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .task-input:focus { border-color: var(--accent); }
+    .task-add-btn {
+      background: var(--accent);
+      border: none;
+      color: #0b0c0f;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .task-add-btn:hover { background: #d4ff4a; }
+    .task-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      animation: fadeUp 0.2s ease;
+    }
+    .task-check {
+      width: 16px; height: 16px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .task-check.done { background: var(--accent); border-color: var(--accent); }
+    .task-check.done::after { content: '✓'; font-size: 10px; color: #0b0c0f; font-weight: 700; }
+    .task-text {
+      font-size: 0.85rem;
+      flex: 1;
+      transition: all 0.2s;
+    }
+    .task-text.done { text-decoration: line-through; color: var(--muted); }
+    .task-del {
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.75rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+      background: none;
+      border: none;
+      padding: 0 0.25rem;
+    }
+    .task-item:hover .task-del { opacity: 1; }
+
+    /* Study Log */
+    .study-log-full {
+      grid-column: 1 / -1;
+    }
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      gap: 0.2rem;
+    }
+    .day-cell:hover { border-color: var(--accent); }
+    .day-cell.active { background: rgba(200,245,66,0.12); border-color: var(--accent); }
+    .day-cell .day-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .day-cell .day-hours {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .day-cell.active .day-hours { color: var(--accent); }
+    .day-cell .day-add {
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+    .log-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .hour-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .hour-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px; height: 32px;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .hour-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .hour-display {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+    }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-meta { display: flex; flex-direction: column; gap: 1rem; }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-key {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .meta-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .skill-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .skill-name {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+    .skill-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── PROJECTS ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.75rem;
+      transition: border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card:hover { border-color: rgba(200,245,66,0.3); }
+    .project-type {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.75rem;
+    }
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .stack-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact-section {
+      background: var(--surface);
+      max-width: 100%;
+      border-top: 1px solid var(--border);
+    }
+    #contact-section > div { max-width: 1200px; margin: 0 auto; padding: 6rem 3rem; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .contact-left h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .contact-left p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link::before {
+      content: '→';
+      color: var(--accent);
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+    }
+    .form-input, .form-textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      background: var(--accent);
+      border: none;
+      color: #0b0c0f;
+      padding: 0.85rem 2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: #d4ff4a; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 1.5rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-left {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .footer-right {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .footer-right span { color: var(--accent); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      #hero { grid-template-columns: 1fr; padding: 8rem 1.5rem 4rem; }
+      .hero-right { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid, .contact-grid, .study-grid, .projects-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+      #study > div, #contact-section > div { padding: 4rem 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .hero-name { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#" class="nav-logo">ZB.DEV</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#study">Study</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#contact-section">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-left">
+      <div class="hero-tag">Builder · Thinker · Learner</div>
+      <h1 class="hero-name">
+        <div class="line-1">ZENITH</div>
+        <div class="line-2">BHATTARAI</div>
+      </h1>
+      <p class="hero-desc">
+        B.Tech AI student at Kathmandu University. I build at the intersection of
+        machine learning and clean engineering — and I'm obsessed with learning in public.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View Work</a>
+        <a href="#study" class="btn btn-outline">Study Tracker</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">GPA — KU B.TECH AI</div>
+          <div class="stat-value">3.85</div>
+        </div>
+        <div class="stat-dot"></div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">CLIENT SATISFACTION</div>
+          <div class="stat-value">100%</div>
+        </div>
+        <div class="stat-dot" style="background:var(--accent2);"></div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">STUDY STREAK</div>
+          <div class="stat-value" id="streakDisplay">0 days</div>
+        </div>
+        <div class="stat-dot" style="background:var(--accent3);"></div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">TODAY'S FOCUS TIME</div>
+          <div class="stat-value" id="focusDisplay">0h 0m</div>
+        </div>
+        <div class="stat-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <div class="ticker-item">KU B.TECH AI <span>·</span> 3.85 GPA</div>
+      <div class="ticker-item">PYTHON <span>·</span> ML <span>·</span> REACT <span>·</span> NODE.JS</div>
+      <div class="ticker-item">FOUNDER <span>@</span> SAZE.CLO</div>
+      <div class="ticker-item">BANEPA, NP <span>·</span> REMOTE-FIRST</div>
+      <div class="ticker-item">AVAILABLE FOR NEW WORK <span>·</span> 2026</div>
+      <div class="ticker-item">TECHNICAL WRITING <span>·</span> BRAND IDENTITY</div>
+      <div class="ticker-item">KU B.TECH AI <span>·</span> 3.85 GPA</div>
+      <div class="ticker-item">PYTHON <span>·</span> ML <span>·</span> REACT <span>·</span> NODE.JS</div>
+      <div class="ticker-item">FOUNDER <span>@</span> SAZE.CLO</div>
+      <div class="ticker-item">BANEPA, NP <span>·</span> REMOTE-FIRST</div>
+      <div class="ticker-item">AVAILABLE FOR NEW WORK <span>·</span> 2026</div>
+      <div class="ticker-item">TECHNICAL WRITING <span>·</span> BRAND IDENTITY</div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-header fade-in">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>
+          Hey — I'm <strong>Zenith</strong>. I'm a B.Tech AI student at Kathmandu University,
+          building things at the edge of machine learning and clean web engineering.
+        </p>
+        <p>
+          I believe <strong>technical rigor and creative direction</strong> aren't opposites —
+          the best work happens when they collide. That's what drives everything from my ML projects
+          to founding <strong>SAZE.clo</strong>, a streetwear brand built on negative space.
+        </p>
+        <p>
+          I learn in public, document obsessively, and move fast on real briefs. If you're building
+          something worth building, I want in.
+        </p>
+      </div>
+      <div class="about-meta fade-in">
+        <div class="meta-row"><span class="meta-key">STATUS</span><span class="meta-val" style="color:var(--accent)">Available for Work</span></div>
+        <div class="meta-row"><span class="meta-key">LOCATION</span><span class="meta-val">Banepa, Nepal</span></div>
+        <div class="meta-row"><span class="meta-key">DEGREE</span><span class="meta-val">B.Tech AI — KU</span></div>
+        <div class="meta-row"><span class="meta-key">GPA</span><span class="meta-val">3.85</span></div>
+        <div class="meta-row"><span class="meta-key">MODE</span><span class="meta-val">Remote-First</span></div>
+        <div class="meta-row"><span class="meta-key">EMAIL</span><span class="meta-val">bhattaraizenith10<br>@gmail.com</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Study Tracker -->
+  <div id="study">
+    <div>
+      <div class="section-header fade-in">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Study Tracker</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="study-grid">
+
+        <!-- Pomodoro -->
+        <div class="study-panel fade-in">
+          <h3>POMODORO TIMER</h3>
+          <div class="pomodoro-display">
+            <div class="pomo-time" id="pomoTime">25:00</div>
+            <div class="pomo-label" id="pomoLabel">FOCUS SESSION</div>
+            <div class="pomo-controls">
+              <button class="pomo-btn active" id="btn25" onclick="setMode(25,'FOCUS SESSION')">25m</button>
+              <button class="pomo-btn" id="btn5" onclick="setMode(5,'SHORT BREAK')">5m</button>
+              <button class="pomo-btn" id="btn15" onclick="setMode(15,'LONG BREAK')">15m</button>
+              <button class="pomo-btn start-btn" id="startBtn" onclick="toggleTimer()">START</button>
+            </div>
+            <div class="pomo-progress">
+              <div class="pomo-progress-bar" id="pomoBar" style="width:100%"></div>
+            </div>
+            <div class="pomo-sessions" id="pomoSessions">Sessions today: 0</div>
+          </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="study-panel fade-in">
+          <h3>TODAY'S TASKS</h3>
+          <div class="task-input-row">
+            <input class="task-input" id="taskInput" placeholder="Add a study task..." onkeydown="if(event.key==='Enter')addTask()" />
+            <button class="task-add-btn" onclick="addTask()">ADD</button>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </div>
+
+        <!-- Study Hours Log -->
+        <div class="study-panel study-log-full fade-in">
+          <h3>WEEKLY STUDY LOG — click a day to log hours</h3>
+          <div class="week-grid" id="weekGrid"></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+            <div class="log-note" id="logNote">Click a day to adjust hours</div>
+            <div class="hour-controls" id="hourControls" style="display:none">
+              <button class="hour-btn" onclick="adjustHours(-0.5)">−</button>
+              <div class="hour-display" id="hourDisplay">0h</div>
+              <button class="hour-btn" onclick="adjustHours(0.5)">+</button>
+              <button class="pomo-btn active" onclick="saveHours()">SAVE</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="section-header fade-in">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">AI & Machine Learning</div>
+        <div class="skill-desc">From data pipelines to trained CNNs. Academic rigor meets real-world deployment.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">ML Models</span>
+          <span class="skill-tag">Data</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">Web Development</div>
+        <div class="skill-desc">Production-grade frontend and backend. Clean architecture, no bloat.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">APIs</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">Creative Direction</div>
+        <div class="skill-desc">Minimalist brand systems and streetwear identity. Negative space is the message.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Logo Design</span>
+          <span class="skill-tag">Branding</span>
+          <span class="skill-tag">SAZE.clo</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">✍️</div>
+        <div class="skill-name">Technical Writing</div>
+        <div class="skill-desc">End-to-end API docs, SDK guides, and developer references. Clarity as design.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Markdown</span>
+          <span class="skill-tag">OpenAPI</span>
+          <span class="skill-tag">REST</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Digital Strategy</div>
+        <div class="skill-desc">Community growth, chat operations, and retention-focused digital systems.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Growth</span>
+          <span class="skill-tag">Chat Ops</span>
+          <span class="skill-tag">Retention</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">Databases & Systems</div>
+        <div class="skill-desc">Relational databases, schema design, and TypeScript-first architectures.</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">TypeScript</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-header fade-in">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Work</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-type">AI / MACHINE LEARNING</div>
+        <div class="project-name">Image Classification Pipeline</div>
+        <div class="project-desc">Trained and deployed a CNN image classification model with 94% test accuracy on a custom dataset. Full pipeline from preprocessing to inference.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">TensorFlow</span>
+          <span class="stack-tag">CNN</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-type">WEB DEVELOPMENT</div>
+        <div class="project-name">SaaS Analytics Dashboard</div>
+        <div class="project-desc">Real-time analytics dashboard with role-based access control, REST API, and live data charts. Built for a client — 100% satisfaction.</div>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-type">BRAND IDENTITY</div>
+        <div class="project-name">SAZE.clo — Brand System</div>
+        <div class="project-desc">Full visual identity for a streetwear label from the ground up. Bootcut silhouettes, monochrome palette, and a mark built entirely on negative space.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Logo Design</span>
+          <span class="stack-tag">Typography</span>
+          <span class="stack-tag">Direction</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-type">TECHNICAL WRITING</div>
+        <div class="project-name">API Documentation Suite</div>
+        <div class="project-desc">Comprehensive developer documentation for a REST API product: endpoints, auth flows, SDK guides, and error references. Written in OpenAPI.</div>
+        <div class="project-stack">
+          <span class="stack-tag">REST</span>
+          <span class="stack-tag">Markdown</span>
+          <span class="stack-tag">OpenAPI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <div id="contact-section">
+    <div>
+      <div class="contact-grid">
+        <div class="contact-left fade-in">
+          <h2>Let's build something <em>real.</em></h2>
+          <p>No-BS collaborations only. Engineering contracts, brand identity, full-stack builds — bring a real brief and let's move fast.</p>
+          <div class="contact-links">
+            <a href="mailto:bhattaraizenith10@gmail.com" class="contact-link">bhattaraizenith10@gmail.com</a>
+            <a href="https://www.linkedin.com/in/zenithbhattarai140763" target="_blank" class="contact-link">LinkedIn — zenithbhattarai140763</a>
+            <a href="#" class="contact-link">Instagram</a>
+          </div>
+        </div>
+        <div class="contact-form fade-in">
+          <div class="form-group">
+            <label class="form-label">YOUR NAME</label>
+            <input class="form-input" type="text" placeholder="Simran Poudel" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">EMAIL</label>
+            <input class="form-input" type="email" placeholder="hello@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">BRIEF</label>
+            <textarea class="form-textarea" placeholder="What are we building?"></textarea>
+          </div>
+          <button class="form-submit">SEND MESSAGE →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left">© 2026 Zenith Bhattarai — All Rights Reserved</div>
+    <div class="footer-right">Made in <span>Banepa, NP</span> · Built with intent</div>
+  </footer>
+
+  <script>
+    // ─── CURSOR ───
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+      cursor.style.left = (mx - 4) + 'px';
+      cursor.style.top = (my - 4) + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = (rx - 16) + 'px';
+      ring.style.top = (ry - 16) + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // ─── SCROLL ANIMATIONS ───
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+    // ─── POMODORO ───
+    let pomoMode = 25, pomoSecs = 25*60, pomoRunning = false, pomoInterval = null, pomoSessions = 0, totalFocusSecs = 0;
+    const totalSecs = () => pomoMode * 60;
+
+    function setMode(mins, label) {
+      clearInterval(pomoInterval); pomoRunning = false;
+      pomoMode = mins; pomoSecs = mins * 60;
+      document.getElementById('pomoTime').textContent = fmt(pomoSecs);
+      document.getElementById('pomoLabel').textContent = label;
+      document.getElementById('startBtn').textContent = 'START';
+      document.getElementById('pomoBar').style.width = '100%';
+      document.querySelectorAll('.pomo-btn:not(.start-btn)').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn' + mins).classList.add('active');
+    }
+
+    function toggleTimer() {
+      if (pomoRunning) {
+        clearInterval(pomoInterval);
+        pomoRunning = false;
+        document.getElementById('startBtn').textContent = 'RESUME';
+      } else {
+        pomoRunning = true;
+        document.getElementById('startBtn').textContent = 'PAUSE';
+        pomoInterval = setInterval(() => {
+          pomoSecs--;
+          if (pomoMode === 25) { totalFocusSecs++; updateFocusDisplay(); }
+          document.getElementById('pomoTime').textContent = fmt(pomoSecs);
+          document.getElementById('pomoBar').style.width = ((pomoSecs / totalSecs()) * 100) + '%';
+          if (pomoSecs <= 0) {
+            clearInterval(pomoInterval); pomoRunning = false;
+            if (pomoMode === 25) { pomoSessions++; document.getElementById('pomoSessions').textContent = 'Sessions today: ' + pomoSessions; updateStreak(); }
+            document.getElementById('startBtn').textContent = 'START';
+            pomoSecs = totalSecs();
+            document.getElementById('pomoTime').textContent = fmt(pomoSecs);
+            document.getElementById('pomoBar').style.width = '100%';
+          }
+        }, 1000);
+      }
+    }
+
+    function fmt(s) {
+      return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+    }
+
+    function updateFocusDisplay() {
+      const h = Math.floor(totalFocusSecs/3600);
+      const m = Math.floor((totalFocusSecs%3600)/60);
+      document.getElementById('focusDisplay').textContent = h + 'h ' + m + 'm';
+    }
+
+    // ─── TASKS ───
+    let tasks = JSON.parse(localStorage.getItem('zb_tasks') || '[]');
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      tasks.forEach((t, i) => {
+        const item = document.createElement('div');
+        item.className = 'task-item';
+        item.innerHTML = `
+          <div class="task-check ${t.done ? 'done' : ''}" onclick="toggleTask(${i})"></div>
+          <span class="task-text ${t.done ? 'done' : ''}">${t.text}</span>
+          <button class="task-del" onclick="deleteTask(${i})">✕</button>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      if (!input.value.trim()) return;
+      tasks.push({ text: input.value.trim(), done: false });
+      input.value = '';
+      saveTasks(); renderTasks();
+    }
+
+    function toggleTask(i) { tasks[i].done = !tasks[i].done; saveTasks(); renderTasks(); }
+    function deleteTask(i) { tasks.splice(i, 1); saveTasks(); renderTasks(); }
+    function saveTasks() { localStorage.setItem('zb_tasks', JSON.stringify(tasks)); }
+    renderTasks();
+
+    // ─── STUDY LOG ───
+    const days = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+    let studyHours = JSON.parse(localStorage.getItem('zb_hours') || '[0,0,0,0,0,0,0]');
+    let selectedDay = -1;
+    let tempHours = 0;
+
+    function renderWeek() {
+      const grid = document.getElementById('weekGrid');
+      grid.innerHTML = '';
+      days.forEach((d, i) => {
+        const cell = document.createElement('div');
+        cell.className = 'day-cell' + (studyHours[i] > 0 ? ' active' : '');
+        cell.onclick = () => selectDay(i);
+        cell.innerHTML = `
+          <span class="day-name">${d}</span>
+          ${studyHours[i] > 0
+            ? `<span class="day-hours">${studyHours[i]}h</span>`
+            : `<span class="day-add">+</span>`}
+        `;
+        grid.appendChild(cell);
+      });
+      updateStreak();
+    }
+
+    function selectDay(i) {
+      selectedDay = i;
+      tempHours = studyHours[i];
+      document.getElementById('hourDisplay').textContent = tempHours + 'h';
+      document.getElementById('hourControls').style.display = 'flex';
+      document.getElementById('logNote').textContent = 'Editing: ' + days[i];
+    }
+
+    function adjustHours(delta) {
+      tempHours = Math.max(0, Math.min(24, tempHours + delta));
+      document.getElementById('hourDisplay').textContent = tempHours + 'h';
+    }
+
+    function saveHours() {
+      if (selectedDay < 0) return;
+      studyHours[selectedDay] = tempHours;
+      localStorage.setItem('zb_hours', JSON.stringify(studyHours));
+      document.getElementById('hourControls').style.display = 'none';
+      document.getElementById('logNote').textContent = 'Saved! Click a day to adjust hours.';
+      renderWeek();
+    }
+
+    function updateStreak() {
+      let streak = 0;
+      for (let i = studyHours.length - 1; i >= 0; i--) {
+        if (studyHours[i] > 0) streak++;
+        else break;
+      }
+      if (pomoSessions > 0) streak = Math.max(streak, 1);
+      document.getElementById('streakDisplay').textContent = streak + ' days';
+    }
+
+    renderWeek();
+  </script>
+</body>
+</html>
